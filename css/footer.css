@@ -1,0 +1,60 @@
+.footer {
+    position: relative;
+    background-color: #FFF;
+    padding: 50px 0px;
+}
+.footer .element {
+    display: flex;
+    justify-content: space-between;
+}
+.footer .element .left {
+    display: flex;
+    justify-content: space-between;
+    width: 45%;
+}
+.footer .element h5 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    text-transform: capitalize;
+}
+.footer .element .card {
+    text-align: left;
+}
+.footer .element .left .card ul li {
+    list-style: none;
+    margin-bottom: 5px;
+}
+.footer .element .left .card ul li a {
+    text-decoration: none;
+    text-transform: capitalize;
+    color: #000;
+}
+.footer .element form {
+    width: 50%;
+}
+.footer .element form .inp {
+    display: flex;
+}
+.footer .element form input {
+    padding: 10px;
+    width: 80%;
+    border: 1px solid #888888;
+    outline: 1px solid #000;
+}
+.footer .element form button {
+    padding: 12px 20px;
+    background-color: #000;
+    color: #FFF;
+    text-transform: uppercase;
+}
+.footer .copyright {
+    text-align: center;
+    margin-top: 40px;
+}
+.footer .copyright a {
+    color: #000;
+    text-transform: capitalize;
+}
+.footer .copyright i {
+    color: rgb(247, 100, 100);
+}

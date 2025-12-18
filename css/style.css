@@ -1,0 +1,405 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "muli", "sans-serif";
+}
+html {
+    scroll-behavior: smooth;
+    transition: .2s ease-in;
+}
+#preload {
+   top: 0;
+   right: 0;
+   bottom: 0;
+   left: 0;
+   position: fixed;
+   background-color: #888;
+   z-index: 100;
+}
+#preload::before {
+   content: "";
+   position: absolute;
+   top: calc(50% - 30px);
+   left: calc(50% - 30px);
+   border: 6px solid blueviolet;
+   border-top-color: #fff;
+   border-radius: 50%;
+   width: 60px;
+   height: 60px;
+   animation: animate-preloader 1s linear infinite;
+
+}
+@keyframes animate-preloader {
+   0% {
+     transform: rotate(0deg);
+   }
+ 
+   100% {
+     transform: rotate(360deg);
+   }
+ }
+
+.container {
+    margin: 0px 100px;
+}
+.back {
+    position: fixed;
+    background: #888;
+    color: #FFF;
+    z-index: 101;
+    padding: 10px;
+    border-radius: 50%;
+    bottom: 50px;
+    right: 30px;
+    display: none;
+}
+.back a {
+    color: #FFF;
+}
+
+.topbar {
+    width: 100%;
+    padding: 20px 0px;
+    font-size: 14px;
+    position: fixed;
+    z-index: 1;
+}
+.topbar.topbackground {
+    background: #FFF;
+    z-index: 100;
+    box-shadow: 1px 2px 10px #000;
+    /* background: blue; */
+}
+.topbar .element {
+    display: flex;
+    justify-content: space-between;
+}
+.topbar .element a {
+    color: #000;
+    text-decoration: none;
+    text-transform: uppercase;
+    /* letter-spacing: 5px; */
+}
+.topbar .element ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.topbar .element ul li a {
+    font-size: 12px;
+    color: #00000080;
+    transition: .2s ease-in;
+}
+.topbar .element ul li a:hover {
+    color: #000;
+}
+.topbar .element ul li {
+    position: relative;
+}
+.topbar .element ul .active::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #000;
+    bottom: -10px;
+}
+.topbar .element ul .drop {
+    position: absolute;
+    background: #FFF;
+    padding: 20px 10px;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 30px;
+    display: none;
+}
+.topbar .element ul .drop li {
+    margin-bottom: 10px;
+}
+.topbar .element ul .drop a {
+    color: #000;
+}
+.topbar .element ul .drop a:hover {
+    color: #0fb78d;
+}
+.topbar .element ul .active a {
+    color: #000;
+}
+.topbar .element ul .men:hover .drop {
+    display: block;
+}
+.topbar .element .icon {
+    display: flex;
+    align-items: center;
+}
+.topbar .element .icon i{
+    margin-left: 20px;
+}
+.topbar .element .icon span {
+    color: #FFF;
+    background-color: #000;
+    padding: 5px 7px;
+    border-radius: 50%;
+    font-size: 9px;
+    margin-top: -10px;
+    margin-left: -5px;
+    position: absolute;
+}
+.topbar .element .toggle {
+    margin-left: 20px;
+    display: none;
+}
+.topbar .element .toggle i {
+    font-size: 30px;
+    /* font-weight: 50; */
+}
+.bg {
+    width: 100%;
+    height: 100vh;
+    background: url(../images/hero_bg_6.jpg.webp);
+    position: relative;
+    /* align-content: center; */
+    background-repeat: no-repeat;
+    justify-content: center;
+    /* z-index: 1; */
+}
+.bg .overlay {
+    background-color: #000;
+    height: 100vh;
+    width: 100%;
+    opacity: 0.3;
+    position: absolute;
+}
+.bg .text {
+    width: 80%;
+    /* margin: auto; */
+    margin-top: 200px;
+    text-align: center;
+    justify-self: center;
+    position: absolute;
+    color: #FFF;
+    text-transform: capitalize;
+}
+.bg .text h1 {
+    margin-bottom: 50px;
+    font-size: 45px;
+}
+.bg .text a {
+    border: 1px solid #000;
+    padding: 15px 30px;
+    color: #000;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 12px;
+    transition: .2s ease-in;
+}
+.bg .text a:hover {
+    background-color: #000;
+    color: #FFF;
+}
+.bg .text span {
+    color: #0fb78d;
+}
+.about {
+    padding: 30px 0px;
+    background-color: #f8f9fa;
+}
+.about .element {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 3fr));
+}
+.about .element .card {
+    background-color: #FFF;
+    padding: 20px;
+    text-align: center;
+    width: 70%;
+    margin: 10px auto;
+}
+.about .element .card i {
+    font-size: 30px;
+}
+.about .element .card h3 {
+    margin: 10px 0px;
+    text-transform: uppercase;
+}
+.about .element .card p {
+    color: #B3B3B3 ;
+}
+.product {
+    padding: 50px 0px;
+    background-color: #fff;
+    z-index: 1;
+    position: relative;
+}
+.product .element {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(25rem, 3fr));
+}
+.product .element .card {
+    width: 350px;
+    box-sizing: border-box;
+    text-align: center;
+    transition: .3s ease-in;
+}
+.product .element .card a {
+    text-decoration: none;
+    color: #000;
+    text-transform: capitalize;
+}
+.product .element .card .pics {
+    width: 350px;
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+.product .element .card .pics img {
+    width: inherit;
+    height: inherit;
+    transition: .3s ease-in;
+}
+.product .element .card .price {
+    padding: 30px 0px;
+    text-align: center;
+}
+.product .element .card .price .strike {
+    text-decoration: line-through;
+    margin-right: 10px;
+}
+.product .element .card .pics span {
+    padding: 5px 10px;
+    background-color: #FFc107;
+    position: absolute;
+    color: #FFF;
+    text-transform: uppercase;
+    z-index: 1;
+    font-size: 13px;
+}
+.product .element .card .pics .new {
+    background: #0fd78d;
+}
+.product .element .card:hover img {
+    transform: scale(1.05);
+}
+.deal {
+    width: 100%;
+    height: 500px;
+    position: sticky;
+    top: 10px;
+}
+.deal .element {
+    height: 500px;
+    width: 100%;
+    background: url(../images/hero_bg_1.jpg.webp);
+    background-size: cover;
+    align-content: center; 
+}
+.deal .element .text {
+    width: 50%;
+    background-color: #FFF;
+    padding: 40px 20px;
+    margin-left: 20px;
+    color: #333333;
+}
+.deal .element .text h1 {
+    font-weight: 100;
+    font-size: 50px;
+    text-transform: capitalize;
+}
+.deal .element .text p {
+    margin-bottom: 30px;
+}
+.deal .element .text a {
+    background-color: #000;
+    color: #FFF;
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    font-size: 12px;
+}
+.product .hd {
+    display: flex;
+    justify-content: space-between;
+    padding: 50px 0px;
+    background-color: #FFF;
+    z-index: 1;
+}
+.product .hd p {
+    text-transform: capitalize;
+    font-weight: bold;
+    font-size: 20px;
+}
+.product .hd i {
+    border: 2px solid #cccccc;
+    color: #cccccc;
+    padding: 6px 5px;
+    border-radius: 50%;
+    font-size: 12px;
+    transition: .2s ease-in;
+    font-weight: bold;
+}
+.product .hd i:hover {
+    color: #000;
+    border: 2px solid #000;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* tablet view */
+@media screen and (max-width: 1000px) {
+    .topbar {
+        background-color: #FFF;
+    }
+    .topbar .element ul {
+        display: none;
+        position: fixed;
+        height: 100vh;
+        right: 0;
+        background-color: #FFF;
+        padding: 50px 20px;
+        /* width: 0; */
+        /* transition: .3s ease-in; */
+        /* transform-origin: right; */
+        margin-top: 50px;
+    }
+    .topbar .element ul li {
+        margin-bottom: 10px;
+    }
+    .topbar .element ul li::before {
+        display: none;
+    }
+    .topbar .element ul.kingsley {
+        display: block;
+        width: 30%;
+    }
+    .topbar .element ul.show {
+        display: block;
+        width: 30%;
+    }
+    .topbar .element .toggle {
+        display: block;
+    }
+    .footer .element {
+        display: block;
+    }
+    .footer .element form {
+        width: 100%;
+    }
+    .footer .element .left {
+        display: block;
+        width: 100%;
+    }
+
+}
